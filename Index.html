@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyaya Law Associates</title>
+    
+    <!-- Preload aur Preconnect resources fast loading ke liye -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a202c',
+                            gold: '#d69e2e',
+                            light: '#f7fafc'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- EmailJS script email bhejne ke liye -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Yahan apni EmailJS public key dalein
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+    </script>
+</head>
+<body class="font-sans text-gray-800 bg-brand-light antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-brand-dark text-white fixed w-full z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <span class="font-serif text-2xl font-bold text-brand-gold">Nyaya Associates</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-brand-gold transition duration-300">Home</a>
+                    <a href="#services" class="hover:text-brand-gold transition duration-300">Services</a>
+                    <a href="#ai-assistant" class="hover:text-brand-gold transition duration-300 flex items-center gap-1">✨ AI Advice</a>
+                    <a href="#about" class="hover:text-brand-gold transition duration-300">About Us</a>
+                    <a href="#contact" class="bg-brand-gold text-brand-dark px-6 py-2 rounded font-bold hover:bg-yellow-600 transition duration-300">Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-20 lg:pt-40 lg:pb-28 bg-brand-dark text-white relative">
+        <div class="absolute inset-0 overflow-hidden opacity-30">
+            <!-- Lazy loading image -->
+            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=2000" alt="Law books and scale" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 leading-tight">Aapke Adhikar. Hamari Zimmedari.</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Hum aapko behtareen kanooni salah aur pratinidhitv pradan karte hain. Apne case ki jankari aaj hi share karein.</p>
+            <a href="#contact" class="inline-block bg-brand-gold text-brand-dark text-lg font-bold px-8 py-4 rounded shadow-lg hover:bg-yellow-600 transition duration-300">Apni Query Bhejein</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-serif font-bold text-brand-dark mb-4">Hamari Services</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="p-8 border border-gray-200 rounded-lg hover:shadow-xl transition duration-300 bg-brand-light">
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark">Corporate Law</h3>
+                    <p class="text-gray-600">Business registration contract drafting aur company disputes mein kanooni madad.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="p-8 border border-gray-200 rounded-lg hover:shadow-xl transition duration-300 bg-brand-light">
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark">Family Law</h3>
+                    <p class="text-gray-600">Divorce child custody alimony aur property vivad ke liye vishwasniya salah.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-8 border border-gray-200 rounded-lg hover:shadow-xl transition duration-300 bg-brand-light">
+                    <h3 class="text-xl font-bold mb-3 text-brand-dark">Criminal Defense</h3>
+                    <p class="text-gray-600">Aapke adhikar surakshit rakhne ke liye majboot criminal defense representation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="ai-assistant" class="py-20 bg-brand-light border-y border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-serif font-bold text-brand-dark mb-4">✨ AI Legal Assistant</h2>
+                <p class="text-gray-600">Apne basic kanooni sawal hamare AI assistant se puchein (Powered by Gemini API).</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <input type="text" id="ai-question" placeholder="Udharhan: Property dispute ke liye kya documents chahiye?" class="flex-1 px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                    <button id="ai-ask-btn" class="bg-brand-dark text-white font-bold px-6 py-3 rounded hover:bg-gray-800 transition duration-300 flex items-center justify-center whitespace-nowrap">
+                        ✨ Sawal Puchein
+                    </button>
+                </div>
+                <div id="ai-response" class="hidden p-4 rounded bg-gray-50 border border-gray-100 text-gray-700 min-h-[80px]">
+                    <!-- Response yahan aayega -->
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">Disclaimer: Yah ek AI dwara diya gaya jawab hai. Ise verified kanooni salah na maanein, form bhar kar expert se baat karein.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-brand-dark text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-brand-gold mb-4">Apni Query Share Karein</h2>
+                <p class="text-gray-300">Form bharein aur hamari team aapse jald sampark karegi.</p>
+            </div>
+
+            <div class="bg-white text-gray-800 rounded-lg shadow-2xl p-8 md:p-12">
+                
+                <!-- Custom Notification Box -->
+                <div id="form-message" class="hidden mb-6 p-4 rounded text-center font-bold"></div>
+
+                <form id="query-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="user_name" class="block text-sm font-semibold text-gray-700 mb-2">Pura Naam</label>
+                            <input type="text" id="user_name" name="user_name" required class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                        </div>
+                        <div>
+                            <label for="user_phone" class="block text-sm font-semibold text-gray-700 mb-2">Contact Number</label>
+                            <input type="tel" id="user_phone" name="user_phone" required class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="user_email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="user_email" name="user_email" required class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Aapki Query / Case Details</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-gold"></textarea>
+                        <div class="flex justify-end mt-2">
+                            <button type="button" id="ai-improve-btn" class="text-sm text-brand-gold font-bold hover:text-yellow-600 flex items-center transition duration-300">
+                                ✨ AI se Message ko Behtar Banayein
+                            </button>
+                        </div>
+                        <p id="ai-improve-status" class="text-xs text-green-600 mt-1 hidden text-right">✨ Query successfully professional language mein convert ho gayi hai!</p>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full bg-brand-gold text-brand-dark font-bold text-lg px-6 py-4 rounded hover:bg-yellow-600 transition duration-300 flex justify-center items-center">
+                        <span id="btn-text">Query Bhejein</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-gray-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Nyaya Law Associates. Sabhi adhikar surakshit hain.</p>
+        </div>
+    </footer>
+
+    <!-- Form Handling Script -->
+    <script>
+        // --- GEMINI API SETUP ---
+        const apiKey = ""; // API key runtime me mil jayegi
+        
+        async function fetchWithRetry(url, options, retries = 5) {
+            const delays =;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    return await response.json();
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        async function callGeminiAPI(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            try {
+                const result = await fetchWithRetry(url, options);
+                return result.candidates?.?.content?.parts?.?.text || "Maaf karein, koi jawab nahi mil paya.";
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return "Maaf karein, server se sampark nahi ho paya. Kripya baad mein prayas karein.";
+            }
+        }
+
+        // --- AI LEGAL ASSISTANT LOGIC ---
+        const aiAskBtn = document.getElementById('ai-ask-btn');
+        const aiInput = document.getElementById('ai-question');
+        const aiResponse = document.getElementById('ai-response');
+
+        aiAskBtn.addEventListener('click', async () => {
+            const question = aiInput.value.trim();
+            if (!question) {
+                aiInput.placeholder = "Kripya pehle yahan apna sawal likhein...";
+                return;
+            }
+
+            aiResponse.classList.remove('hidden');
+            aiResponse.innerHTML = `<div class="text-brand-gold font-semibold italic">✨ AI kanooni kitabein padh raha hai...</div>`;
+            aiAskBtn.disabled = true;
+            aiAskBtn.classList.add('opacity-70');
+
+            const systemPrompt = "You are a helpful AI Legal Assistant for an Indian Law Firm named 'Nyaya Law Associates'. Answer general legal questions based on Indian Law concisely. Use Hinglish or Hindi (Latin script). Advise them to fill out the contact form below for proper consultation.";
+            
+            const answer = await callGeminiAPI(question, systemPrompt);
+            
+            aiResponse.innerHTML = `<div class="text-gray-800 leading-relaxed">${answer.replace(/\n/g, '<br>')}</div>`;
+            aiAskBtn.disabled = false;
+            aiAskBtn.classList.remove('opacity-70');
+        });
+
+        // --- AI QUERY ENHANCER LOGIC ---
+        const improveBtn = document.getElementById('ai-improve-btn');
+        const messageBoxInput = document.getElementById('message');
+        const improveStatus = document.getElementById('ai-improve-status');
+        
+        improveBtn.addEventListener('click', async () => {
+            const currentText = messageBoxInput.value.trim();
+            if (!currentText) {
+                messageBoxInput.placeholder = "Kripya pehle apni problem yahan likhein, fir AI se improve karein...";
+                return;
+            }
+            
+            const originalText = improveBtn.innerHTML;
+            improveBtn.innerHTML = "✨ AI message ko professional bana raha hai...";
+            improveBtn.disabled = true;
+            improveBtn.classList.add('opacity-70');
+            improveStatus.classList.add('hidden');
+
+            const systemPrompt = "You are a legal assistant. Rewrite the user's raw query into a formal, structured, and professional case summary/legal inquiry. Keep the language same as the input (Hindi, Hinglish, or English). Do not answer the query, just rewrite it professionally so the law firm can read it easily.";
+            
+            const improvedText = await callGeminiAPI(`Rewrite this legal query professionally:\n\n${currentText}`, systemPrompt);
+            
+            messageBoxInput.value = improvedText;
+            
+            improveBtn.innerHTML = originalText;
+            improveBtn.disabled = false;
+            improveBtn.classList.remove('opacity-70');
+            improveStatus.classList.remove('hidden');
+            
+            setTimeout(() => {
+                improveStatus.classList.add('hidden');
+            }, 5000);
+        });
+
+        const form = document.getElementById('query-form');
+        const messageBox = document.getElementById('form-message');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Button loading state
+            submitBtn.disabled = true;
+            btnText.textContent = "Bheja ja raha hai...";
+            submitBtn.classList.add('opacity-70');
+
+            // EmailJS setup. 
+            // Note: Apko EmailJS website par account banakar Service ID aur Template ID yahan replace karni hogi.
+            const serviceID = 'YOUR_SERVICE_ID';
+            const templateID = 'YOUR_TEMPLATE_ID';
+
+            emailjs.sendForm(serviceID, templateID, this)
+                .then(() => {
+                    // Success message
+                    messageBox.textContent = "Aapki query safaltapurvak bhej di gayi hai. Hum jald sampark karenge.";
+                    messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                    messageBox.classList.add('block', 'bg-green-100', 'text-green-700');
+                    form.reset();
+                }, (err) => {
+                    // Error message
+                    messageBox.textContent = "Technical error aya hai. Kripya baad mein try karein.";
+                    messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    messageBox.classList.add('block', 'bg-red-100', 'text-red-700');
+                    console.log(JSON.stringify(err));
+                })
+                .finally(() => {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    btnText.textContent = "Query Bhejein";
+                    submitBtn.classList.remove('opacity-70');
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        messageBox.classList.remove('block');
+                        messageBox.classList.add('hidden');
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+</html>
